@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bargain Beacon — Real Black Friday Deals, Checked Today</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">&#9679; Bargain Beacon</a>
+  <p class="tagline">Real Black Friday &amp; Cyber Monday deals, checked by hand on 28 Nov 2026.</p>
+</header>
+<nav class="controls" aria-label="Find deals">
+  <input id="search" type="search" placeholder="Search a product, brand or store…" autocomplete="off">
+  <select id="category" aria-label="Category">
+    <option value="">All categories</option>
+  </select>
+  <select id="store" aria-label="Store">
+    <option value="">All stores</option>
+  </select>
+  <select id="discount" aria-label="Minimum discount">
+    <option value="0">Any discount</option>
+    <option value="20">20% off or more</option>
+    <option value="30">30% off or more</option>
+    <option value="40">40% off or more</option>
+    <option value="50">50% off or more</option>
+  </select>
+  <select id="sort" aria-label="Sort deals">
+    <option value="discount">Biggest discount first</option>
+    <option value="saving">Biggest saving first</option>
+    <option value="price">Lowest price first</option>
+    <option value="signal">Best signal first</option>
+    <option value="name">Name A–Z</option>
+  </select>
+</nav>
+<section class="stats" id="stats" aria-label="Board totals"></section>
+<main id="app"></main>
+<footer class="foot">
+  <p>Every price on this board was read from the deals source named on the deal on 28 Nov 2026, 07:30 UTC. Prices change fast on Black Friday weekend — check the store page before you pay.</p>
+  <p>Signal key: <strong>NEW LOW</strong> — the lowest price the sources have tracked. <strong>STRONG DEAL</strong> — a deep, genuine cut. <strong>ROUTINE SALE</strong> — a real but modest cut. <strong>INFLATED WAS-PRICE</strong> — the “was” price overstates the saving.</p>
+</footer>
+</body>
+</html>

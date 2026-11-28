@@ -1,0 +1,147 @@
+/* Bargain Beacon — original design. Warm amber on deep ink, card grid, phone-first. */
+:root {
+  --ink: #17130a;
+  --paper: #fffaf0;
+  --card: #ffffff;
+  --amber: #e8a100;
+  --amber-dark: #b87e00;
+  --green: #0f7a3d;
+  --red: #b3261e;
+  --muted: #6b6252;
+  --line: #e8ddc8;
+  --blue: #14558f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.45;
+}
+.topbar {
+  background: var(--ink);
+  color: #ffe9b0;
+  padding: 18px 20px 14px;
+}
+.brand {
+  color: #ffd34d;
+  font-size: 30px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+.tagline { margin: 4px 0 0; color: #f3e2b8; font-size: 15px; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 20px;
+  background: #fff3d6;
+  border-bottom: 2px solid var(--amber);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.controls input, .controls select {
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 10px;
+  border: 1px solid #c9b98f;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.controls input { flex: 2 1 240px; }
+.controls select { flex: 1 1 150px; }
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  padding: 12px 20px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.stats b { color: var(--ink); font-size: 17px; }
+#app { padding: 6px 20px 30px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 1px 3px rgba(23, 19, 10, 0.08);
+}
+.card h2 { margin: 0; font-size: 19px; line-height: 1.25; }
+.card h2 a { color: var(--ink); text-decoration: none; }
+.card h2 a:hover { text-decoration: underline; }
+.meta { color: var(--muted); font-size: 14px; }
+.prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.now { font-size: 26px; font-weight: 700; color: var(--green); }
+.was { text-decoration: line-through; color: var(--muted); font-size: 16px; }
+.off {
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.signal {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.signal.new-low { background: #0f7a3d; color: #fff; }
+.signal.strong { background: #e8a100; color: #17130a; }
+.signal.routine { background: #e8e2d2; color: #5c5344; }
+.signal.inflated { background: #b3261e; color: #fff; }
+.evidence { font-size: 14px; font-style: italic; color: #4d4636; margin: 0; }
+.checked { font-size: 13px; color: var(--muted); margin: 0; }
+.store-link {
+  margin-top: auto;
+  display: inline-block;
+  background: var(--ink);
+  color: #ffd34d;
+  text-decoration: none;
+  font-weight: 700;
+  text-align: center;
+  padding: 9px 12px;
+  border-radius: 6px;
+}
+.store-link:hover { background: #2e2716; }
+.empty { font-size: 18px; padding: 30px 0; color: var(--muted); }
+.detail { max-width: 720px; }
+.detail h1 { font-size: 28px; margin: 6px 0 10px; }
+.detail .prices .now { font-size: 34px; }
+.compare { margin-top: 18px; border-top: 2px solid var(--amber); padding-top: 10px; }
+.compare h2 { font-size: 20px; }
+.compare table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.compare th, .compare td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+.compare td.best { font-weight: 700; color: var(--green); }
+.back { color: var(--blue); font-size: 15px; }
+.foot {
+  border-top: 2px solid var(--amber);
+  padding: 16px 20px 26px;
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 900px;
+}
+@media (max-width: 640px) {
+  .brand { font-size: 24px; }
+  .controls { position: static; }
+  .controls input, .controls select { flex-basis: 100%; }
+  .grid { grid-template-columns: 1fr; }
+  .now { font-size: 24px; }
+}
